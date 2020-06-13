@@ -35,9 +35,30 @@ A continuación, una representación del tablero conformado por listas utilizado
 
 
 ### Destacado: Lista como superclase. #
-Para simplificar la implementación de estas estructuras, dado que consisten de diferentes tipos, se decidió crear la clase `List` que funge como la superclase de las listas mencionadas anteriormente. Esto tuvo dos utilidades: se redujo el duplicado de bloques de código que funcionaban de la misma forma en los diferentes algoritmos de las listas, y le permitió al equipo de trabajo considerar todas las instancias de las estructuras como subtipos/heredados de la clase `List`.
+Para simplificar la implementación de estas estructuras, dado que consisten de diferentes tipos, se decidió crear la clase `List` que funge como la superclase de las listas mencionadas anteriormente. Esto tuvo dos utilidades: se redujo el duplicado de bloques de código que funcionaban de la misma forma en los diferentes algoritmos de las listas, y le permitió al equipo de trabajo considerar todas las instancias de las estructuras como subtipos/heredados de la clase `List`.  
+
 # Descripción detallada de los algorimos desarrollados.
-por añadir
+### Método move (Clase GameBoardController)  
+Este método se encarga de la mayoría de la lógica del juego.
+`Player player = this.playerArray[currentPlayer];
+        if (this.currentMove >= 1) {
+            if (this.currentMove == 1) {
+                Square prevSquare = player.getPosition();
+            }
+            if (player.getPosition().getPathLink() != null && !player.getPathChanged()) {
+                this.pathSel(player);
+            }
+            else if (player.getBackwards()) {
+                player.setPosition(player.getPosition().getPrev());
+                player.setPathChanged(false);
+            }
+            else {
+                player.setPosition(player.getPosition().getNext());
+                player.setPathChanged(false);
+            }
+            this.currentMove--;
+        }`
+
 # Problemas encontrados en forma de bugs en Jira (detallando cualquier problema que no se haya podido resolver en el proyecto). #
 Durante el desarrollo del trabajo, utilizando github como la herramienta de control de versiones, se decidió utilizar el archivo `.gitignore` que se encarga de ignorar directorios o extensiones específicas a la hora de cargar un proyecto a la nube, y comparar estos cambios con los repositorios locales. Se utilizó una plantilla generada por el sitio [gitignore.io](https://www.toptal.com/developers/gitignore/api/intellij) para ignorar los archivos relacionados a _IntelliJ_, el IDE que se utilizó en común por los integrantes del equipo a la hora de utilizar aplicaciones de java para resolver el problema. Más adelante, este archivo provocó  un problema de compatibilidad con los repositorios, que al intentar solucionar, se dañaron los archivos `.iml` de la construcción del proyecto local en cada copia clonada de este proyecto, por lo que se le dio una solución temporal al revertir el cambio en la rama `master` y clonando el repositorio en un directorio nuevo. No se logró implementar el `.gitignore` con la totalidad de sus funciones, ya que este siguió considerando los directorios de Datos-Party/out/ al comparar las diferentes copias clonadas.
 
