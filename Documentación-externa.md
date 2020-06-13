@@ -57,7 +57,8 @@ Este método se encarga de la mayoría de la lógica del juego.
                 player.setPathChanged(false);
             }
             this.currentMove--;
-        }```
+        }
+```
 
 # Problemas encontrados en forma de bugs en Jira (detallando cualquier problema que no se haya podido resolver en el proyecto). #
 Durante el desarrollo del trabajo, utilizando github como la herramienta de control de versiones, se decidió utilizar el archivo `.gitignore` que se encarga de ignorar directorios o extensiones específicas a la hora de cargar un proyecto a la nube, y comparar estos cambios con los repositorios locales. Se utilizó una plantilla generada por el sitio [gitignore.io](https://www.toptal.com/developers/gitignore/api/intellij) para ignorar los archivos relacionados a _IntelliJ_, el IDE que se utilizó en común por los integrantes del equipo a la hora de utilizar aplicaciones de java para resolver el problema. Más adelante, este archivo provocó  un problema de compatibilidad con los repositorios, que al intentar solucionar, se dañaron los archivos `.iml` de la construcción del proyecto local en cada copia clonada de este proyecto, por lo que se le dio una solución temporal al revertir el cambio en la rama `master` y clonando el repositorio en un directorio nuevo. No se logró implementar el `.gitignore` con la totalidad de sus funciones, ya que este siguió considerando los directorios de Datos-Party/out/ al comparar las diferentes copias clonadas.
