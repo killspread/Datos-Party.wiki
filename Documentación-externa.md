@@ -39,7 +39,12 @@ Para simplificar la implementación de estas estructuras, dado que consisten de 
 
 # Descripción detallada de los algorimos desarrollados.
 ### Método move (Clase GameBoardController)  
-Este método se encarga de la mayoría de la lógica del juego. Se llama al darle click al botón move en la interfaz de GameBoard. El siguiente bloque de código toma al jugador actual del array de jugadores con el índice `currentPlayer`(atributo de la clase). El primer if se corre siempre que al jugador le quede movimiento disponible (cada click al botón move avanza solo un espacio), y hace varios chequeos de condiciones. La primera condición `if (this.currentMove == 1)` se da cuando el jugador está en el penúltimo cuadro antes de terminar su movimiento, y esa posición se guarda por si cae en un espacio donde haya otro jugador, se active un duelo, pierda y haya que devolverlo a la casilla anterior. La condición `if (player.getPosition().getPathLink() != null && !player.getPathChanged())` verifica si el jugador está en una celda que se conecta a un camino alternativo y si no ha cambiado recientemente de camino. Si es así, se activa un método que le pregunta si desea cambiar de lugar y lo cambia de posición de ser así. Se verifica si no ha cambiado de camino recientemente ya que si el jugador se encuentra en un camino alternativo y llega al punto de regreso al camino principal, no se le pregunta si quiere cambiar o no, ya que está obligado a volver. La condición `else if (player.getBackwards())` verifica un atributo del jugador que indica si está caminando hacia atrás, es decir, si se mueve con getPrev. Esto solo se da en listas doblemente enlazadas. Por último, el `else` lo cambia de posición a la siguiente celda como se haría normalmente.
+Este método se encarga de la mayoría de la lógica del juego. Se llama al darle click al botón move en la interfaz de GameBoard. El siguiente bloque de código toma al jugador actual del array de jugadores con el índice `currentPlayer`(atributo de la clase). El primer if se corre siempre que al jugador le quede movimiento disponible (cada click al botón move avanza solo un espacio), y hace varios chequeos de condiciones.  
+La primera condición `if (this.currentMove == 1)` se da cuando el jugador está en el penúltimo cuadro antes de terminar su movimiento, y esa posición se guarda por si cae en un espacio donde haya otro jugador, se active un duelo, pierda y haya que devolverlo a la casilla anterior.  
+La condición `if (player.getPosition().getPathLink() != null && !player.getPathChanged())` verifica si el jugador está en una celda que se conecta a un camino alternativo y si no ha cambiado recientemente de camino. Si es así, se activa un método que le pregunta si desea cambiar de lugar y lo cambia de posición de ser así. Se verifica si no ha cambiado de camino recientemente ya que si el jugador se encuentra en un camino alternativo y llega al punto de regreso al camino principal, no se le pregunta si quiere cambiar o no, ya que está obligado a volver.  
+La condición `else if (player.getBackwards())` verifica un atributo del jugador que indica si está caminando hacia atrás, es decir, si se mueve con getPrev. Esto solo se da en listas doblemente enlazadas.  
+El `else` lo cambia de posición a la siguiente celda como se haría normalmente.  
+Por último, se le resta uno al movimiento.
 ```Player player = this.playerArray[currentPlayer];
         if (this.currentMove >= 1) {
             if (this.currentMove == 1) {
@@ -59,7 +64,10 @@ Este método se encarga de la mayoría de la lógica del juego. Se llama al darl
             this.currentMove--;
         }
 ```  
-El siguiente bloque se realiza una vez que el jugador ha llegado a la última celda. 
+El siguiente bloque se realiza una vez que el jugador se ha movido una celda. Obtiene la fila y la columna del Square (nodo) en el que se movió, para mover su imagen asociada en el gridPane que representa el tablero principal. Es importante remover primero la imagen antes de colocarla otra vez, ya que si no se hace esto, se produce un error ya que no se puede agregar la misma imagen dos veces.  
+Se actualiza la label que muestra el movimiento restante.  
+Se chequea si el jugador está en la misma casilla que una estrella, y si lo está, ejecuta un método para preguntarle si la desea comprar o no (si tiene las monedas suficientes).  
+
 ``` int row = player.getPosition().getRow();
         int col = player.getPosition().getCol();
         this.boardGrid.getChildren().remove(this.imageArray[currentPlayer]);
@@ -70,9 +78,55 @@ El siguiente bloque se realiza una vez que el jugador ha llegado a la última ce
         if (this.star.getPosition() == player.getPosition()) {
             this.starBuy(player, currentPlayer);
         }
-
-        if (this.currentMove == 0) {
+```  
+La siguiente porción del código se hace si el jugador ya llegó a la última casilla. El botón de move se oculta (en realidad se le asigna una posición fuera de la ventana posible).  
+Se debe hacer un chequeo para saber si el jugador cayó en una celda donde otro jugador está, para activar un duelo (al momento de redactar esta documentación, falta hacer la llamada en el código):
+Se hace un switch, cuyos casos son los diferentes tipos de Squares en el tablero. Los Squares con valor de `data = 1` son neutrales por lo que no se verifican. Los `data = 2` le dan tres monedas al jugador, y los `data = 3` le quitan tres monedas. Los Squares con `data = 4` son casillas de eventos.  
+Si el jugador cae en 2 o 3, se llama a un método que le enseña una ventana donde le avisa lo que sucedió, con un método true or false (gana o pierde). Se actualiza el valor del atributo coins del jugador, y también se actualiza el valor del TextField correspondiente al jugador en la interfaz para mostrar sus nuevas monedas.  
+Si el jugador cae en una casilla de valor 4, se llama al método que activa un evento de la pila de eventos, y se chequea si al agarrar este evento de la pila está vacía, para así volver a barajar los eventos.  
+  
+Luego, se chequea si el jugador actual es el último, para así chequear: si esta es la última ronda se termina el juego y se muestran los jugadores (falta agregarlo código al momento de la redacción), y si no, se resetea el índice del jugador actual a 0 (el primer jugador), se suma uno a las rondas jugadas y se juega un minijuego (falta implementación).  
+Y  si el jugador actual no es el último, simplemente se aumentan en uno las rondas jugadas y el índice para el siguiente jugador.  
+  
+Por último, el botón de roll se trae a la ventana.
+```if (this.currentMove == 0) {
            this.moveButton.setLayoutY(-100);
+
+           //TODO duel check
+
+           switch (player.getPosition().getData()) {
+               case 2:
+                    this.changeCoins(true);
+                    player.updateCoins(3);
+                    this.coinsArray[this.currentPlayer].setText(Integer.toString(player.getCoins()));
+                    break;
+               case 3:
+                    this.changeCoins(false);
+                    player.updateCoins(-3);
+                    this.coinsArray[this.currentPlayer].setText(Integer.toString(player.getCoins()));
+                    break;
+               case 4:
+                   this.eventSelecter(currentPlayer);
+                   this.checkLength();
+                   break;
+            }
+            if (this.currentPlayer == this.numberOfPlayers - 1) {
+                if (this.roundsPlayed == this.numberOfRounds) {
+                    //TODO Finish game, show reward scene
+                }
+                else {
+                    this.currentPlayer = 0;
+                    this.roundsPlayed++;
+                    //TODO play minigame
+                    this.roundsText.setText(Integer.toString(this.roundsPlayed));
+                }
+            }
+            else {
+                this.currentPlayer++;
+            }
+            this.playerText.setText(this.playerArray[currentPlayer].getName());
+            this.rollButton.setLayoutY(36);
+        }
 ```
 
 # Problemas encontrados en forma de bugs en Jira (detallando cualquier problema que no se haya podido resolver en el proyecto). #
