@@ -58,6 +58,21 @@ Este método se encarga de la mayoría de la lógica del juego. Se llama al darl
             }
             this.currentMove--;
         }
+```  
+El siguiente bloque se realiza una vez que el jugador ha llegado a la última celda. 
+``` int row = player.getPosition().getRow();
+        int col = player.getPosition().getCol();
+        this.boardGrid.getChildren().remove(this.imageArray[currentPlayer]);
+        this.boardGrid.add(this.imageArray[currentPlayer], col, row);
+
+        rollLabel.setText(Integer.toString(currentMove));
+
+        if (this.star.getPosition() == player.getPosition()) {
+            this.starBuy(player, currentPlayer);
+        }
+
+        if (this.currentMove == 0) {
+           this.moveButton.setLayoutY(-100);
 ```
 
 # Problemas encontrados en forma de bugs en Jira (detallando cualquier problema que no se haya podido resolver en el proyecto). #
