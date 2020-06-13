@@ -1,12 +1,32 @@
 # Breve Descripción del Problema.
- Este proyecto se desarrolló bajo un contexto hipotético: el equipo de trabajo fue contratado por un cliente que solicita un videojuego, bajo el nombre de _Datos Party_. Este es un juego familiar, que se puede jugar desde 2 hasta 4 jugadores. Su idea principal es moverse en un tablero de juego, recolectando tantas monedas como pueda, con el objetivo de usarlas para comprar estrellas dentro del juego. La condición que determina al ganador, se basa en la cantidad de monedas y estrellas compradas que cada uno posea, teniendo como prioridad el número de estrellas.
-## Diagrama de Clases.
+Este proyecto se desarrolló bajo un contexto hipotético: el equipo de trabajo fue contratado por un cliente que solicita un videojuego, bajo el nombre de _Datos Party_. Este es un juego familiar, que se puede jugar desde 2 hasta 4 jugadores. Su idea principal es moverse en un tablero de juego, recolectando tantas monedas como pueda, con el objetivo de usarlas para comprar estrellas dentro del juego. La condición que determina al ganador, se basa en la cantidad de monedas y estrellas compradas que cada uno posea, teniendo como prioridad el número de estrellas.
+# Diagrama de Clases.
 por ser añadido.
 # Descripción de las estructuras de datos desarrolladas.
 Para este proyecto, se le solicitó al equipo de trabajo la implementación de _Tipos de Datos Abstractos_ o ADTs, de los que se especificaba: listas simple y circular, tanto simplemente como doblemente enlazadas. Para esto, se requería una construcción de las estructuras que comenzara desde cero, evitando implementaciones de interfaces o clases ya predeterminadas en los kits de desarrollo de java. 
 
 ### Base del desarrollo: memoria dinámica.
 Todas las estructuras construídas por el equipo de trabajo se basan en clases que convencionalmente se denominan `Node`, llamados `Square` en este contexto, estos son la base de construcción para memoria dinámica en la que se tiene un dato almacenado, y referencia a los otros nodos con los que se compone una estructura.
+
+Una vez que se estudió y aplicó el concepto de "los espacios en memoria con referencias a otras posiciones" que componen a los nodos, se inició el desarrollo de las estructuras: las listas.
+
+### Listas Enlazadas
+Estas estructuras se desarrollaron al tomar como base los nodos que, tomando las precauciones de accesibilidad necesarias, permitieron la programación de métodos que le facilitan al usuario de estas estructuras la construcción de un conjunto de datos dinámico, es decir, que se puede añadir o remover elementos a este sin que deba crearse un nuevo conjunto de datos, o una nueva reservación de memoria para uno de estos. Algunos de estos métodos utilizan nombres definidos por convención para las listas, como `append()` para añadir elementos al final, `remove()` para remover un elemento, `insert()` para insertar uno en la posición que desee el usuario. Estas estructuras se encargan de controlar las referencias a las direcciones en memoria, para que así se logren utilizar de forma sencilla y concisa tal como se haría con las ya existentes en las librerías de Java. Consecuentemente, se describe brevemente las variantes de listas que se implementaron en este proyecto.
+
+### Lista Simplemente Enlazada
+La forma más básica de estas listas. Se puede recorrer y acceder a los datos en un único sentido, pues los nodos que utiliza mantienen solo una referencia a otro de ellos, para cada dato que se añada. Tiene referencia directa únicamente a la _cabeza_ de la estructura.
+
+### Lista Doblemente Enlazada
+Muy similar a la anterior, varía en que esta se puede recorrer y acceder en ambos sentidos, sus nodos tienen la característica de mantener referencias en ambas direcciones, para todos los datos añadidos. Tiene referencia directa a la _cabeza_ y la _cola_ de la estructura.
+
+### Lista Circular Simple
+Una implementación casi idéntica a la lista simple, con la diferencia de que esta puede recorrerse continuamente en el mismo único sentido, ya que, como su nombre infiere, se toma el primer elemento añadido (o cabeza) como el siguiente en referencias posicionales del último añadido (la cola).
+
+### Lista Circular Doble
+Manteniendo el patrón descrito hasta esta sección, esta funciona de forma similar a la Circular Simple. Varía en que esta puede recorrerse continuamente en ambos sentidos, se categoriza como la estructura más compleja de las implementadas, por la manera en que los nodos de la lista deben mantener referencias entre sí.
+
+## Destacado: Lista como superclase.
+Para simplificar la implementación de estas estructuras, dado que consisten de diferentes tipos, se decidió crear la clase `List` que funge como la superclase de las listas mencionadas anteriormente. Esto tuvo dos utilidades: se redujo el duplicado de bloques de código que funcionaban de la misma forma en los diferentes algoritmos de las listas, y le permitió al equipo de trabajo considerar todas las instancias de las estructuras como subtipos/heredados de la clase `List`.
 # Descripción detallada de los algorimos desarrollados.
 por añadir
 # Problemas encontrados en forma de bugs en Jira (detallando cualquier problema que no se haya podido resolver en el proyecto).
