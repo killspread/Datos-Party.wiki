@@ -127,7 +127,19 @@ Por último, el botón de roll se trae a la ventana.
             this.playerText.setText(this.playerArray[currentPlayer].getName());
             this.rollButton.setLayoutY(36);
         }
-```
+```  
+  
+### Método positionStar (Clase Star)
+Primero se checkea el atributo de la estrella para saber si ya ha sido posicionada la primera vez, esto porque existe una restricción para posicionar la estrella la primera vez. Se consiguen dos números random que son el path al que entrará la estrella y el nodo en el cual se posicionará. El primer número es usado en un array que contiene los 5 caminos, el segundo numero es usado para conseguir un “índice” dentro del length del camino escogido. Luego al conseguir este nodo, se lo colocamos en el atributo de posición a la estrella.  
+  
+### Método stealStar (Clase GameBoardController)
+Es un evento el cual es activado por un jugador que cae en una casilla amarilla, el atributo “currentPlayer” es enviado como parámetro, para que luego podamos escoger el jugador que activo el evento. Se hace un check para saber si al menos uno de los jugadores tiene una estrella para ser robada. Si este check se pasa, seleccionamos de manera aleatoria a uno de los jugadores que tiene al menos una estrella, después de esto se abrirá una de dos ventanas dependiendo de si existe un jugador con al menos una estrella o si ningún jugador tiene estrellas.  
+
+### Método teleport (Clase GameBoardController)
+Este algoritmo es muy parecido al de la estrella, solo que no existe la restricción para ser posicionada, además se le pide al jugador que si entra en uno de los caminos donde el puede escoger la dirección, es decir, entra a una de las listas doblemente enlazadas, el debe escoger la dirección que desea tomar.
+  
+### Método donateCoins (Clase GameBoardController)
+Es un evento el cual es activado por un jugador que cae en una casilla amarilla, este algoritmo primero checkea si la mitad de las monedas del jugador es mayor al numero de jugadores menos uno. Esto para saber si es posible que el jugador pueda donar monedas o no, lo cual abrirá una de las dos ventanas según esta posibilidad. Después de esto seleccionamos un numero random y checkeamos si es posible que esta sea divido equitativamente entre el resto de los jugadores y sino, entra a un while del cual saldrá cuando se consiga un numero divisible entre los jugadores a los que se les donara monedas. Después se le dará la cantidad respectiva de monedas a cada jugador.  
 
 # Problemas encontrados en forma de bugs en Jira (detallando cualquier problema que no se haya podido resolver en el proyecto). #
 Durante el desarrollo del trabajo, utilizando github como la herramienta de control de versiones, se decidió utilizar el archivo `.gitignore` que se encarga de ignorar directorios o extensiones específicas a la hora de cargar un proyecto a la nube, y comparar estos cambios con los repositorios locales. Se utilizó una plantilla generada por el sitio [gitignore.io](https://www.toptal.com/developers/gitignore/api/intellij) para ignorar los archivos relacionados a _IntelliJ_, el IDE que se utilizó en común por los integrantes del equipo a la hora de utilizar aplicaciones de java para resolver el problema. Más adelante, este archivo provocó  un problema de compatibilidad con los repositorios, que al intentar solucionar, se dañaron los archivos `.iml` de la construcción del proyecto local en cada copia clonada de este proyecto, por lo que se le dio una solución temporal al revertir el cambio en la rama `master` y clonando el repositorio en un directorio nuevo. No se logró implementar el `.gitignore` con la totalidad de sus funciones, ya que este siguió considerando los directorios de Datos-Party/out/ al comparar las diferentes copias clonadas.
