@@ -28,7 +28,11 @@ Muy similar a la anterior, varía en que esta se puede recorrer y acceder en amb
 Una implementación casi idéntica a la lista simple, con la diferencia de que esta puede recorrerse continuamente en el mismo único sentido, ya que, como su nombre infiere, se toma el primer elemento añadido (o cabeza) como el siguiente en referencias posicionales del último añadido (la cola).
 
 ### Lista Circular Doble #
-Manteniendo el patrón descrito hasta esta sección, esta funciona de forma similar a la Circular Simple. Varía en que esta puede recorrerse continuamente en ambos sentidos, se categoriza como la estructura más compleja de las implementadas, por la manera en que los nodos de la lista deben mantener referencias entre sí.
+Manteniendo el patrón descrito hasta esta sección, esta funciona de forma similar a la Circular Simple. Varía en que esta puede recorrerse continuamente en ambos sentidos, se categoriza como la estructura más compleja de las implementadas, por la manera en que los nodos de la lista deben mantener referencias entre sí.  
+  
+A continuación, una representación del tablero conformado por listas utilizado en el proyecto.
+![tablero](https://user-images.githubusercontent.com/48813191/84559788-07737f80-acfb-11ea-9524-a77211b2acfa.png)
+
 
 ### Destacado: Lista como superclase. #
 Para simplificar la implementación de estas estructuras, dado que consisten de diferentes tipos, se decidió crear la clase `List` que funge como la superclase de las listas mencionadas anteriormente. Esto tuvo dos utilidades: se redujo el duplicado de bloques de código que funcionaban de la misma forma en los diferentes algoritmos de las listas, y le permitió al equipo de trabajo considerar todas las instancias de las estructuras como subtipos/heredados de la clase `List`.
