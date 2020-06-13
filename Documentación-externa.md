@@ -4,7 +4,7 @@ Este proyecto se desarrolló bajo un contexto hipotético: el equipo de trabajo 
 
 # Diagrama de Clases #
 ![diagrama](https://user-images.githubusercontent.com/48813191/84559726-71d7f000-acfa-11ea-9ed1-450243f6be96.png)
-https://app.lucidchart.com/invitations/accept/45e49507-b791-46a7-a9af-bf796c932ed6  
+[lucidchart_invitation](https://app.lucidchart.com/invitations/accept/45e49507-b791-46a7-a9af-bf796c932ed6)  
 
 # Descripción de las estructuras de datos desarrolladas #
 Para este proyecto, se le solicitó al equipo de trabajo la implementación de _Tipos de Datos Abstractos_ o ADTs, de los que se especificaba: listas simple y circular, tanto simplemente como doblemente enlazadas. Para esto, se requería una construcción de las estructuras que comenzara desde cero, evitando implementaciones de interfaces o clases ya predeterminadas en los kits de desarrollo de java. 
