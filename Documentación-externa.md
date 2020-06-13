@@ -1,16 +1,16 @@
-# Breve Descripción del Problema. #
+# Breve Descripción del Problema #
 Este proyecto se desarrolló bajo un contexto hipotético: el equipo de trabajo fue contratado por un cliente que solicita un videojuego, bajo el nombre de _Datos Party_. Este es un juego familiar, que se puede jugar desde 2 hasta 4 jugadores. Su idea principal es moverse en un tablero de juego, recolectando tantas monedas como pueda, con el objetivo de usarlas para comprar estrellas dentro del juego. La condición que determina al ganador, se basa en la cantidad de monedas y estrellas compradas que cada uno posea, teniendo como prioridad el número de estrellas.
 
 
-# Diagrama de Clases. #
+# Diagrama de Clases #
 ![diagrama](https://user-images.githubusercontent.com/48813191/84559726-71d7f000-acfa-11ea-9ed1-450243f6be96.png)
 https://app.lucidchart.com/invitations/accept/45e49507-b791-46a7-a9af-bf796c932ed6  
 
-# Descripción de las estructuras de datos desarrolladas. #
+# Descripción de las estructuras de datos desarrolladas #
 Para este proyecto, se le solicitó al equipo de trabajo la implementación de _Tipos de Datos Abstractos_ o ADTs, de los que se especificaba: listas simple y circular, tanto simplemente como doblemente enlazadas. Para esto, se requería una construcción de las estructuras que comenzara desde cero, evitando implementaciones de interfaces o clases ya predeterminadas en los kits de desarrollo de java. 
 
 
-### Base del desarrollo: memoria dinámica. #
+### Base del desarrollo: memoria dinámica #
 Todas las estructuras construídas por el equipo de trabajo se basan en clases que convencionalmente se denominan `Node`, llamados `Square` en este contexto, estos son la base de construcción para memoria dinámica en la que se tiene un dato almacenado, y referencia a los otros nodos con los que se compone una estructura.
 
 Una vez que se estudió y aplicó el concepto de "los espacios en memoria con referencias a otras posiciones" que componen a los nodos, se inició el desarrollo de las estructuras: las listas.
@@ -34,10 +34,10 @@ A continuación, una representación del tablero conformado por listas utilizado
 ![tablero](https://user-images.githubusercontent.com/48813191/84559788-07737f80-acfb-11ea-9524-a77211b2acfa.png)
 
 
-### Destacado: Lista como superclase. #
+### Destacado: Lista como superclase #
 Para simplificar la implementación de estas estructuras, dado que consisten de diferentes tipos, se decidió crear la clase `List` que funge como la superclase de las listas mencionadas anteriormente. Esto tuvo dos utilidades: se redujo el duplicado de bloques de código que funcionaban de la misma forma en los diferentes algoritmos de las listas, y le permitió al equipo de trabajo considerar todas las instancias de las estructuras como subtipos/heredados de la clase `List`.  
 
-# Descripción detallada de los algorimos desarrollados.
+# Descripción detallada de los algorimos desarrollados
 ### Método move (Clase GameBoardController)  
 Este método se encarga de la mayoría de la lógica del juego. Se llama al darle click al botón move en la interfaz de GameBoard. El siguiente bloque de código toma al jugador actual del array de jugadores con el índice `currentPlayer`(atributo de la clase). El primer if se corre siempre que al jugador le quede movimiento disponible (cada click al botón move avanza solo un espacio), y hace varios chequeos de condiciones.  
 La primera condición `if (this.currentMove == 1)` se da cuando el jugador está en el penúltimo cuadro antes de terminar su movimiento, y esa posición se guarda por si cae en un espacio donde haya otro jugador, se active un duelo, pierda y haya que devolverlo a la casilla anterior.  
@@ -141,11 +141,11 @@ Este algoritmo es muy parecido al de la estrella, solo que no existe la restricc
 ### Método donateCoins (Clase GameBoardController)
 Es un evento el cual es activado por un jugador que cae en una casilla amarilla, este algoritmo primero checkea si la mitad de las monedas del jugador es mayor al numero de jugadores menos uno. Esto para saber si es posible que el jugador pueda donar monedas o no, lo cual abrirá una de las dos ventanas según esta posibilidad. Después de esto seleccionamos un numero random y checkeamos si es posible que esta sea divido equitativamente entre el resto de los jugadores y sino, entra a un while del cual saldrá cuando se consiga un numero divisible entre los jugadores a los que se les donara monedas. Después se le dará la cantidad respectiva de monedas a cada jugador.  
 
-# Problemas encontrados en forma de bugs en Jira (detallando cualquier problema que no se haya podido resolver en el proyecto). #
+# Problemas encontrados en forma de bugs en Jira (detallando cualquier problema que no se haya podido resolver en el proyecto) #
 Durante el desarrollo del trabajo, utilizando github como la herramienta de control de versiones, se decidió utilizar el archivo `.gitignore` que se encarga de ignorar directorios o extensiones específicas a la hora de cargar un proyecto a la nube, y comparar estos cambios con los repositorios locales. Se utilizó una plantilla generada por el sitio [gitignore.io](https://www.toptal.com/developers/gitignore/api/intellij) para ignorar los archivos relacionados a _IntelliJ_, el IDE que se utilizó en común por los integrantes del equipo a la hora de utilizar aplicaciones de java para resolver el problema. Más adelante, este archivo provocó  un problema de compatibilidad con los repositorios, que al intentar solucionar, se dañaron los archivos `.iml` de la construcción del proyecto local en cada copia clonada de este proyecto, por lo que se le dio una solución temporal al revertir el cambio en la rama `master` y clonando el repositorio en un directorio nuevo. No se logró implementar el `.gitignore` con la totalidad de sus funciones, ya que este siguió considerando los directorios de Datos-Party/out/ al comparar las diferentes copias clonadas.
 
 
-# Lecciones aprendidas: recomendaciones para futuros proyectos con respecto al trabajo realizado. #
+# Lecciones aprendidas: recomendaciones para futuros proyectos con respecto al trabajo realizado #
 Durante el desarrollo de este proyecto, el equipo manejó la distribución de tareas en la plataforma de Jira Software, con esta, se logró cuantificar la pérdida de presición que hay al definir una fecha tentativa para un _sprint_ de tareas, gracias a las gráficas que esta herramienta presta a sus usuarios para comparar los datos tentativos contra los reales a lo largo de un _sprint_.
 
 
